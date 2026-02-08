@@ -1,0 +1,84 @@
+.base > div {
+  width: 200px;
+  height: 200px;
+  background-color: lightgreen;
+  border-radius: 15px;
+}
+
+.animated-gradient {
+  background: linear-gradient(55deg in oklab, #e87373, yellow);
+  background-size: 150% 150%;
+  animation: bg-pos 1s linear infinite alternate;
+}
+
+@keyframes bg-pos {
+  0% {
+    background-position: bottom left;
+  }
+  100% {
+    background-position: top right;
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  background-color: #399953;
+  position: relative;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  border: 4px dotted transparent;
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-image:
+    conic-gradient(#ffffff),
+    conic-gradient(
+      from var(--angle),
+      blue 0deg 90deg,
+      green 90deg 180deg,
+      orange 180deg 270deg,
+      yellow 270deg 360deg
+    );
+  animation: rotate 3s infinite linear;
+}
+
+@keyframes rotate {
+  100% {
+    --angle: 360deg;
+  }
+}
+
+.animated-filters {
+  filter: url("#g_blur");
+}
+
+@property --circle-rad {
+  syntax: "<percentage>";
+  initial-value: 20%;
+  inherits: false;
+}
+
+.animated-clippath {
+  clip-path: circle(var(--circle-rad));
+  animation: anim-circle 1s infinite ease-in alternate;
+}
+
+@keyframes anim-circle {
+  100% {
+    --circle-rad: 100%;
+  }
+}
+
+@property --radius {
+  syntax: "<length>";
+  initial-value: 20px;
+  inherits: false;
+}
+
+.animated-mask {
+  mask: url("#circle-mask");
+}

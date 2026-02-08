@@ -1,0 +1,59 @@
+:root {
+  --anim-dur: 1000ms;
+}
+
+.container {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  border: 2px solid white;
+  justify-content: center;
+  align-items: center;
+}
+
+.box {
+  position: absolute;
+  top: 250px;
+  width: 150px;
+  height: 150px;
+  background-color: aquamarine;
+  border-radius: 20px;
+  animation-composition: replace;
+}
+
+.toggle {
+  background-color: aquamarine;
+  color: black;
+  transform: translateY(70px);
+  transition: background-color 0.2s ease-in;
+}
+
+.toggle:hover {
+  background-color: rgb(89, 206, 167);
+}
+
+.enter-anim {
+  animation: enter-anim var(--anim-dur) 1 ease-in-out;
+}
+
+.exit-anim {
+  animation: enter-anim var(--anim-dur) reverse 1 forwards ease-in-out;
+}
+
+@keyframes enter-anim {
+  0% {
+    scale: 0.2;
+    opacity: 0.05;
+    transform: translateY(600px);
+  }
+  60% {
+    scale: 1;
+    opacity: 1;
+    transform: translateY(0px) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(180deg);
+  }
+}

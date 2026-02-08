@@ -1,0 +1,76 @@
+.container {
+  width: 100%;
+  border: 2px solid white;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+  padding-block: 30px;
+  min-height: 100vh;
+}
+
+.basic-anim {
+  width: 200px;
+  height: 200px;
+  border: 2px solid red;
+  border-radius: 20px;
+  & circle {
+    transition: all 0.5s ease-out;
+  }
+  & circle:hover {
+    r: 30px;
+    stroke-width: 12px;
+    stroke-dasharray: 100, 0;
+    fill: orange;
+  }
+}
+
+.path-anim {
+  width: 300px;
+  height: 300px;
+  border: 2px solid gray;
+}
+#swing-path {
+  animation: swing 1s infinite alternate ease-in-out;
+}
+
+@keyframes swing {
+  from {
+    d: path("M 100 20 Q 200 100 100 180");
+  }
+  to {
+    d: path("M 100 20 Q 0 100 100 180");
+  }
+}
+
+.group-anim {
+  width: 300px;
+  height: 300px;
+  border: 2px solid gray;
+}
+
+@property --grad-clr {
+  syntax: "<color>";
+  initial-value: #0aeee2;
+  inherits: false;
+}
+
+.grad-anim {
+  width: 300px;
+  height: 300px;
+  border: 2px solid gray;
+  #stop2 {
+    animation: clr-change 1s infinite alternate linear;
+    stop-color: var(--grad-clr);
+  }
+}
+
+@keyframes clr-change {
+  from {
+    --grad-clr: #0aeee2;
+  }
+  to {
+    --grad-clr: #f6ff00;
+  }
+}
